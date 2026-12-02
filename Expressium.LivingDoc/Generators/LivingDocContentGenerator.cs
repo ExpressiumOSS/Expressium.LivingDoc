@@ -33,15 +33,15 @@ namespace Expressium.LivingDoc.Generators
             var listOfLines = new List<string>();
 
             listOfLines.Add("<!-- Project Navigation Section -->");
-            listOfLines.Add("<nav class='navigation'>");
-            listOfLines.Add("<a class='navigation-link' title='Overview' href='#' onclick=\"loadViewMode('project-view','Overview');\">Overview</a>");
-            listOfLines.Add("<a class='navigation-link' title='Features List View' href='#' onclick=\"loadViewMode('features-view','Features');\">Features</a>");
-            listOfLines.Add("<a class='navigation-link' title='Scenarios List View' href='#' onclick=\"loadViewMode('scenarios-view','Scenarios');\">Scenarios</a>");
-            listOfLines.Add("<a class='navigation-link' title='Steps List View' href='#' onclick=\"loadViewMode('steps-view','Steps');\">Steps</a>");
-            listOfLines.Add("<a class='navigation-link' title='Analytics' href='#' onclick=\"loadAnalytics()\">Analytics</a>");
+            listOfLines.Add("<nav>");
+            listOfLines.Add("<a title='Overview' href='#' onclick=\"loadViewMode('project-view','Overview');\">Overview</a>");
+            listOfLines.Add("<a title='Features List View' href='#' onclick=\"loadViewMode('features-view','Features');\">Features</a>");
+            listOfLines.Add("<a title='Scenarios List View' href='#' onclick=\"loadViewMode('scenarios-view','Scenarios');\">Scenarios</a>");
+            listOfLines.Add("<a title='Steps List View' href='#' onclick=\"loadViewMode('steps-view','Steps');\">Steps</a>");
+            listOfLines.Add("<a title='Analytics' href='#' onclick=\"loadAnalytics()\">Analytics</a>");
 
             if (project.HasProperties())
-                listOfLines.Add("<a class='navigation-link' title='Properties' href='#' onclick=\"loadProperties()\">Properties</a>");
+                listOfLines.Add("<a title='Properties' href='#' onclick=\"loadProperties()\">Properties</a>");
 
             listOfLines.Add("</nav>");
 
@@ -53,11 +53,11 @@ namespace Expressium.LivingDoc.Generators
             var listOfLines = new List<string>();
 
             listOfLines.Add("<!-- Splitter Wrapper Section -->");
-            listOfLines.Add("<div class='splitter-wrapper'>");
+            listOfLines.Add("<main class='splitter-wrapper'>");
 
             listOfLines.Add("<!-- Left Splitter Section -->");
             listOfLines.Add("<div id='splitter-left' class='bg-white p-3'>");
-            //listOfLines.Add("<div class='card'>");
+            listOfLines.Add("<div class='splitter-panel'>");
 
             if (project.ExperimentFilterFlag)
                 listOfLines.AddRange(GenerateNewFilters());
@@ -65,7 +65,7 @@ namespace Expressium.LivingDoc.Generators
                 listOfLines.AddRange(GenerateFilters());
 
             listOfLines.Add("<div id='filter-list'></div>");
-            //listOfLines.Add("</div>");
+            listOfLines.Add("</div>");
             listOfLines.Add("</div>");
 
             listOfLines.Add("<!-- Splitter Section -->");
@@ -73,15 +73,15 @@ namespace Expressium.LivingDoc.Generators
 
             listOfLines.Add("<!-- Right Splitter Section -->");
             listOfLines.Add("<div id='splitter-right' class='bg-white p-3'>");
-            //listOfLines.Add("<div class='card'>");
-            //listOfLines.Add("<div id='document-view'></div>");
-            //listOfLines.Add("</div>");
+            listOfLines.Add("<div class='splitter-panel'>");
+            listOfLines.Add("<div id='document-view'></div>");
+            listOfLines.Add("</div>");
             listOfLines.Add("</div>");
 
-            listOfLines.Add("</div>");
+            listOfLines.Add("</main>");
 
             listOfLines.Add("<!-- Content Splitter Script -->");
-            listOfLines.AddRange(Resources.Splitter.Split(Environment.NewLine).ToList());
+            listOfLines.AddRange(Resources.Splitter.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None).ToList());
 
             return listOfLines;
         }
@@ -125,7 +125,7 @@ namespace Expressium.LivingDoc.Generators
             var listOfLines = new List<string>();
 
             listOfLines.Add("<!-- Status Filters Section -->");
-            listOfLines.Add("<div class='section layout-row'>");
+            listOfLines.Add("<div class='section layout-row filter-status'>");
 
             listOfLines.Add("<!-- View Title Section -->");
             listOfLines.Add("<div class='layout-column align-left'>");
@@ -161,7 +161,7 @@ namespace Expressium.LivingDoc.Generators
             var listOfLines = new List<string>();
 
             listOfLines.Add("<!-- Health Filters Section -->");
-            listOfLines.Add("<div class='section layout-row'>");
+            listOfLines.Add("<div class='section layout-row filter-health'>");
 
             listOfLines.Add("<div class='layout-column align-left'>");
 

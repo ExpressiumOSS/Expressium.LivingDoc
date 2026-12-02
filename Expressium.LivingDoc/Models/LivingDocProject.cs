@@ -28,6 +28,7 @@ namespace Expressium.LivingDoc.Models
         internal bool ExperimentGridFlag { get; set; }
         internal bool ExperimentHealthFlag { get; set; }
         internal bool ExperimentHistoryFlag { get; set; }
+        internal bool ExperimentStylesFlag { get; set; }
 
         public LivingDocProject()
         {
@@ -39,6 +40,7 @@ namespace Expressium.LivingDoc.Models
             ExperimentGridFlag = false;    // Additional grid visualization...
             ExperimentHealthFlag = false;  // Additional health visualization...
             ExperimentHistoryFlag = false; // Additional history visualization...
+            ExperimentStylesFlag = false;  // Additional styles visualization...
         }
 
         internal string GetApplicationName()

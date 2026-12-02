@@ -34,7 +34,7 @@ namespace Expressium.LivingDoc.UITests.Steps
             foreach (var item in objects)
             {
                 if (!string.IsNullOrWhiteSpace(item.Tags))
-                    Asserts.EqualTo(item.Tags, documentPage.GetFeatureTags(), "Validating the DocumentPage Feature Tags...");
+                    Asserts.IsTrue(documentPage.GetFeatureTags().Contains(item.Tags), "Validating the DocumentPage Feature Tags...");
 
                 if (!string.IsNullOrWhiteSpace(item.Name))
                     Asserts.EqualTo(item.Name, documentPage.GetFeatureName(), "Validating the DocumentPage Feature Name...");

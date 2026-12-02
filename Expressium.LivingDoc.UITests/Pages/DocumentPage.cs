@@ -24,10 +24,10 @@ namespace Expressium.LivingDoc.UITests.Pages
         {
         }
 
-        public string GetFeatureTags()
+        public List<string> GetFeatureTags()
         {
             logger.Info("GetFeatureTags()");
-            return FeatureTags.GetText(driver);
+            return FeatureTags.GetTexts(driver);
         }
 
         public string GetFeatureDescription()

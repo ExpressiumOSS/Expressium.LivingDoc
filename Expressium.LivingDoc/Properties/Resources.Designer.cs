@@ -81,12 +81,12 @@ namespace Expressium.LivingDoc.Properties {
         ///            var feature = document.getElementById(featureId).innerHTML;
         ///            var scenario = document.getElementById(scenarioId).innerHTML;
         ///
-        ///            document.getElementById(&apos;splitter-right&apos;).innerHTML = feature + scenario;
+        ///            document.getElementById(&apos;document-view&apos;).innerHTML = feature + scenario;
         ///
         ///            clearActiveListItems();
         ///            x.classList.add(&apos;active&apos;);
         ///
-        ///            docu [rest of string was truncated]&quot;;.
+        ///            docum [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string Scripts {
             get {
@@ -139,6 +139,32 @@ namespace Expressium.LivingDoc.Properties {
         internal static string Styles {
             get {
                 return ResourceManager.GetString("Styles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;style&gt;
+        ///    :root {
+        ///        
+        ///        /* Bootstrap Grayscale */
+        ///        --bs-gray-010: #fefefe;
+        ///        --bs-gray-050: #fafbfc;
+        ///        --bs-gray-100: #f8f9fa;
+        ///        --bs-gray-150: #eceff2;
+        ///        --bs-gray-200: #e9ecef;
+        ///        --bs-gray-300: #dee2e6;
+        ///        --bs-gray-400: #ced4da;
+        ///        --bs-gray-500: #adb5bd;
+        ///        --bs-gray-550: #969696;
+        ///        --bs-gray-600: #6c757d; 
+        ///        --bs-gray-650: #5b626a;
+        ///        --bs-gray-700: #495057;
+        ///        --bs-gray-800: #343a40;
+        ///        --bs-gr [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string StylesModern {
+            get {
+                return ResourceManager.GetString("StylesModern", resourceCulture);
             }
         }
     }

@@ -86,7 +86,7 @@ namespace Expressium.LivingDoc.Cli
                 Console.WriteLine("Generating LivingDoc Report Completed");
                 Console.WriteLine("");
             }
-            else if (args.Length == 8 && args[0] == "--history")
+            else if ((args.Length == 8 || args.Length == 9) && args[0] == "--history")
             {
                 // Generating a LivingDoc Test Report with History based on a Cucumber Messages NDJSON file...
                 Console.WriteLine("");
@@ -95,9 +95,13 @@ namespace Expressium.LivingDoc.Cli
                 Console.WriteLine("History: " + args[3]);
                 Console.WriteLine("Output: " + args[5]);
                 Console.WriteLine("Title: " + args[7]);
+                 
+                string propertiesPath = null;
+                if (args.Length == 9)
+                    propertiesPath = args[8];
 
                 var livingDocConverter = new LivingDocConverter();
-                var livingDocProject = livingDocConverter.Convert(args[2], args[7]);
+                var livingDocProject = livingDocConverter.Convert(args[2], args[7], propertiesPath);
 
                 var historyDirectory = Path.GetDirectoryName(Path.GetFullPath(args[3]));
                 if (!Directory.Exists(historyDirectory))

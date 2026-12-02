@@ -5,12 +5,12 @@
             var feature = document.getElementById(featureId).innerHTML;
             var scenario = document.getElementById(scenarioId).innerHTML;
 
-            document.getElementById('splitter-right').innerHTML = feature + scenario;
+            document.getElementById('document-view').innerHTML = feature + scenario;
 
             clearActiveListItems();
             x.classList.add('active');
 
-            document.getElementById("splitter-right").scrollTop = 0;
+            document.getElementById("document-view").scrollTop = 0;
         }
     </script>
     <script>
@@ -32,16 +32,16 @@
                 }
             }
 
-            document.getElementById('splitter-right').innerHTML = feature;
+            document.getElementById('document-view').innerHTML = feature;
 
-            var rules = document.getElementById('splitter-right').querySelectorAll('[data-rule-replica]');
+            var rules = document.getElementById('document-view').querySelectorAll('[data-rule-replica]');
             for (var i = 0; i < rules.length; i++)
                 rules[i].style.display = "none";
 
             clearActiveListItems();
             x.classList.add('active');
 
-            document.getElementById("splitter-right").scrollTop = 0;
+            document.getElementById("document-view").scrollTop = 0;
         }
     </script>
     <script>
@@ -63,7 +63,7 @@
             if (exists)
                 document.getElementById('view-title').innerHTML = y;
 
-            var navLinks = document.querySelectorAll('.navigation-link');
+            var navLinks = document.querySelectorAll('nav a');
             for (var i = 0; i < navLinks.length; i++) {
                 if (navLinks[i].textContent == y)
                     navLinks[i].classList.add('active');
@@ -78,41 +78,41 @@
     </script>
     <script>
         function loadAnalytics() {
-            var navLinkActive = document.querySelectorAll('a.navigation-link.active');
+            var navLinkActive = document.querySelectorAll('nav a.active');
             if (navLinkActive.length > 0) {
                 var name = navLinkActive[0].textContent.toLowerCase();
 
                 if (name == "overview") {
                     var analytics = document.getElementById("analytics-scenarios").innerHTML;
-                    document.getElementById('splitter-right').innerHTML = analytics;
+                    document.getElementById('document-view').innerHTML = analytics;
                 } else {
                     var analytics = document.getElementById("analytics-" + name).innerHTML;
-                    document.getElementById('splitter-right').innerHTML = analytics;
+                    document.getElementById('document-view').innerHTML = analytics;
                 }
             }
             else {
                 var analytics = document.getElementById("analytics-scenarios").innerHTML;
-                document.getElementById('splitter-right').innerHTML = analytics;
+                document.getElementById('document-view').innerHTML = analytics;
             }
 
             clearActiveListItems();
 
-            document.getElementById("splitter-right").scrollTop = 0;
+            document.getElementById("document-view").scrollTop = 0;
         }
     </script>
     <script>
         function loadProperties() {
             var properties = document.getElementById("properties").innerHTML;
-            document.getElementById('splitter-right').innerHTML = properties;
+            document.getElementById('document-view').innerHTML = properties;
 
             clearActiveListItems();
 
-            document.getElementById("splitter-right").scrollTop = 0;
+            document.getElementById("document-view").scrollTop = 0;
         }
     </script>
     <script>
         function filterView() {
-            var navLinkActive = document.querySelectorAll('a.navigation-link.active');
+            var navLinkActive = document.querySelectorAll('nav a.active');
             if (navLinkActive.length > 0) {
                 var name = navLinkActive[0].textContent.toLowerCase();
 
@@ -694,7 +694,7 @@
                             var feature = document.getElementById(featureId).innerHTML;
                             var scenario = document.getElementById(scenarioId).innerHTML;
 
-                            document.getElementById('splitter-right').innerHTML = feature + scenario;
+                            document.getElementById('document-view').innerHTML = feature + scenario;
 
                             break;
                         }

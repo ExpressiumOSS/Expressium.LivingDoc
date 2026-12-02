@@ -117,6 +117,7 @@ namespace Expressium.LivingDoc.Generators
 
             listOfLines.Add("<td data-collapse='false' class='grid-toggle' title='Toggle Folder' onclick=\"loadCollapse(this);\"><span class='bi bi-chevron-down'></span></td>");
 
+            // Omit folder icon if not needed in the grid view...
             listOfLines.Add($"<td class='grid-border grid-indent'>");
             listOfLines.Add($"<span>📂</span>");
             listOfLines.Add("</td>");
