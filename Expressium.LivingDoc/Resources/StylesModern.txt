@@ -925,6 +925,6 @@
         padding: 1.0em;
         border-radius: 1.0em;
         border: 1px solid var(--color-border-group);
-        background-color: var(--color-bg-group);
+        background-color: var(--bs-white);
     }
 </style>

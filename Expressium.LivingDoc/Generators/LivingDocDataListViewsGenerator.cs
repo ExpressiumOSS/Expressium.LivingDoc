@@ -158,7 +158,7 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.Add("<th width='20' class='align-center' onClick='sortTableByColumnByAttibute(0, \"data-status\")'></th>");
             listOfLines.Add("<th onClick='sortTableByColumn(1)'>Step<span class='sort-column'>&udarr;</span></th>");
             listOfLines.Add("<th width='90' onClick='sortTableByColumnByAttibute(2, \"data-used\")'>Used<span class='sort-column'>&udarr;</span></th>");
-            listOfLines.Add("<th width='90' onClick='sortTableByColumnByAttibute(3, \"data-failure\")'>Failure<span class='sort-column'>&udarr;</span></th>");
+            listOfLines.Add("<th width='90' onClick='sortTableByColumnByAttibute(3, \"data-failed\")'>Failed<span class='sort-column'>&udarr;</span></th>");
             listOfLines.Add("<th width='100' onClick='sortTableByColumn(4)'>Status<span class='sort-column'>&udarr;</span></th>");
             listOfLines.Add("</tr>");
             listOfLines.Add("</thead>");
@@ -219,9 +219,9 @@ namespace Expressium.LivingDoc.Generators
                                     var used = mapOfUsedSteps[fullName];
                                     mapOfFailedSteps.TryGetValue(fullName, out var failed);
 
-                                    var failure = 0;
-                                    if (used != 0)
-                                        failure = (int)Math.Round(failed * 100.0 / used, MidpointRounding.AwayFromZero);
+                                    //var failure = 0;
+                                    //if (used != 0)
+                                    //    failure = (int)Math.Round(failed * 100.0 / used, MidpointRounding.AwayFromZero);
 
                                     var stepStatus = step.GetStatus().ToLower();
                                     var symbol = LivingDocDataUtilitiesGenerator.GetStatusSymbol(stepStatus);
@@ -231,7 +231,7 @@ namespace Expressium.LivingDoc.Generators
 
                                     listOfLines.Add($"<td><a href='#'>{fullName}</a></td>");
                                     listOfLines.Add($"<td class='align-center' data-used='{used.ToString("D4")}'>{used}</td>");
-                                    listOfLines.Add($"<td class='align-center' data-failure='{failure.ToString("D4")}'>{failure}%</td>");
+                                    listOfLines.Add($"<td class='align-center' data-failed='{failed.ToString("D4")}'>{failed}</td>");
                                     listOfLines.Add($"<td>{step.GetStatus()}</td>");
                                     listOfLines.Add($"</tr>");
 
