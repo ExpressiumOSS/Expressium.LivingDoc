@@ -77,14 +77,6 @@ namespace Expressium.LivingDoc.Generators
 
         internal List<string> GenerateStyles()
         {
-            if (project.ExperimentStylesFlag)
-            {
-                if (project.ExperimentFilterFlag)
-                    return SplitResourceLines(Resources.StylesFancy);
-
-                return SplitResourceLines(Resources.StylesModern);
-            }
-
             return SplitResourceLines(Resources.Styles);
         }
 

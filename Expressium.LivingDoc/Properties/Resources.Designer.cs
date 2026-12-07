@@ -86,7 +86,7 @@ namespace Expressium.LivingDoc.Properties {
         ///            clearActiveListItems();
         ///            x.classList.add(&apos;active&apos;);
         ///
-        ///            docum [rest of string was truncated]&quot;;.
+        ///            document.getEleme [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string Scripts {
             get {
@@ -139,58 +139,6 @@ namespace Expressium.LivingDoc.Properties {
         internal static string Styles {
             get {
                 return ResourceManager.GetString("Styles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 		&lt;style&gt;
-        ///    :root {
-        ///        
-        ///        /* Bootstrap Grayscale */
-        ///        --bs-gray-010: #fcfcfd;
-        ///        --bs-gray-050: #fcfcfd;
-        ///        --bs-gray-100: #f8f9fa;
-        ///        --bs-gray-150: #eceff2;
-        ///        --bs-gray-200: #e9ecef;
-        ///        --bs-gray-300: #dee2e6;
-        ///        --bs-gray-400: #ced4da;
-        ///        --bs-gray-500: #adb5bd;
-        ///        --bs-gray-550: #969696;
-        ///        --bs-gray-600: #6c757d; 
-        ///        --bs-gray-650: #5b626a;
-        ///        --bs-gray-700: #495057;
-        ///        --bs-gray-800: #343a40;
-        ///        --bs- [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string StylesFancy {
-            get {
-                return ResourceManager.GetString("StylesFancy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;style&gt;
-        ///    :root {
-        ///        
-        ///        /* Bootstrap Grayscale */
-        ///        --bs-gray-010: #fcfcfd;
-        ///        --bs-gray-050: #fcfcfd;
-        ///        --bs-gray-100: #f8f9fa;
-        ///        --bs-gray-150: #eceff2;
-        ///        --bs-gray-200: #e9ecef;
-        ///        --bs-gray-300: #dee2e6;
-        ///        --bs-gray-400: #ced4da;
-        ///        --bs-gray-500: #adb5bd;
-        ///        --bs-gray-550: #969696;
-        ///        --bs-gray-600: #6c757d; 
-        ///        --bs-gray-650: #5b626a;
-        ///        --bs-gray-700: #495057;
-        ///        --bs-gray-800: #343a40;
-        ///        --bs-gr [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string StylesModern {
-            get {
-                return ResourceManager.GetString("StylesModern", resourceCulture);
             }
         }
     }
