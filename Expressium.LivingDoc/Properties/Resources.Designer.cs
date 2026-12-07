@@ -143,12 +143,38 @@ namespace Expressium.LivingDoc.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 		&lt;style&gt;
+        ///    :root {
+        ///        
+        ///        /* Bootstrap Grayscale */
+        ///        --bs-gray-010: #fcfcfd;
+        ///        --bs-gray-050: #fcfcfd;
+        ///        --bs-gray-100: #f8f9fa;
+        ///        --bs-gray-150: #eceff2;
+        ///        --bs-gray-200: #e9ecef;
+        ///        --bs-gray-300: #dee2e6;
+        ///        --bs-gray-400: #ced4da;
+        ///        --bs-gray-500: #adb5bd;
+        ///        --bs-gray-550: #969696;
+        ///        --bs-gray-600: #6c757d; 
+        ///        --bs-gray-650: #5b626a;
+        ///        --bs-gray-700: #495057;
+        ///        --bs-gray-800: #343a40;
+        ///        --bs- [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string StylesFancy {
+            get {
+                return ResourceManager.GetString("StylesFancy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to &lt;style&gt;
         ///    :root {
         ///        
         ///        /* Bootstrap Grayscale */
-        ///        --bs-gray-010: #fefefe;
-        ///        --bs-gray-050: #fafbfc;
+        ///        --bs-gray-010: #fcfcfd;
+        ///        --bs-gray-050: #fcfcfd;
         ///        --bs-gray-100: #f8f9fa;
         ///        --bs-gray-150: #eceff2;
         ///        --bs-gray-200: #e9ecef;

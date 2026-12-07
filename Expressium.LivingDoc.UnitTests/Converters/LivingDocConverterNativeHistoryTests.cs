@@ -184,20 +184,20 @@ namespace Expressium.LivingDoc.UnitTests.Converters
         {
             var listOfLines = new LivingDocDataAnalyticsGenerator(project).GenerateDataAnalyticsTrends("Scenarios");
 
-            var passed = listOfLines.Where(l => l.StartsWith("<div class='bgcolor-passed'")).ToArray();
-            var incomplete = listOfLines.Where(l => l.StartsWith("<div class='bgcolor-incomplete'")).ToArray();
-            var failed = listOfLines.Where(l => l.StartsWith("<div class='bgcolor-failed'")).ToArray();
+            var passed = listOfLines.Where(l => l.StartsWith("<div class='bgcolor-passed")).ToArray();
+            var incomplete = listOfLines.Where(l => l.StartsWith("<div class='bgcolor-incomplete")).ToArray();
+            var failed = listOfLines.Where(l => l.StartsWith("<div class='bgcolor-failed")).ToArray();
 
             Assert.That(passed.Length, Is.EqualTo(4));
 
             // Widths are relative to the largest run (10 scenarios)...
-            Assert.That(passed[0], Does.Contain("title='2' style='width: 20%;"));
-            Assert.That(incomplete[0], Does.Contain("title='1' style='width: 10%;"));
-            Assert.That(failed[0], Does.Contain("title='2' style='width: 20%;"));
+            Assert.That(passed[0], Does.Contain("title='2' style='width: 20%'"));
+            Assert.That(incomplete[0], Does.Contain("title='1' style='width: 10%'"));
+            Assert.That(failed[0], Does.Contain("title='2' style='width: 20%'"));
 
-            Assert.That(passed[3], Does.Contain("title='6' style='width: 60%;"));
-            Assert.That(incomplete[3], Does.Contain("title='1' style='width: 10%;"));
-            Assert.That(failed[3], Does.Contain("title='3' style='width: 30%;"));
+            Assert.That(passed[3], Does.Contain("title='6' style='width: 60%'"));
+            Assert.That(incomplete[3], Does.Contain("title='1' style='width: 10%'"));
+            Assert.That(failed[3], Does.Contain("title='3' style='width: 30%'"));
 
             foreach (var history in project.History.Scenarios)
                 Assert.That(listOfLines, Does.Contain($"<td>{history.GetDate()}</td>"));

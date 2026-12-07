@@ -166,7 +166,7 @@ namespace Expressium.LivingDoc.Generators
                         index++;
 
                         listOfLines.Add("<!-- Scenario Section -->");
-                        listOfLines.Add("<div class='section' style='width: fit-content; max-width: 98%'>");
+                        listOfLines.Add("<div class='section scenario-panel'>");
                         listOfLines.AddRange(GenerateDataScenarioTags(scenario));
                         listOfLines.AddRange(GenerateDataScenarioName(scenario, example, indexId));
                         listOfLines.AddRange(GenerateDataScenarioDescription(scenario));
@@ -378,17 +378,8 @@ namespace Expressium.LivingDoc.Generators
 
             listOfLines.Add("<li>");
 
-            //if (project.ExperimentFlagSymbols)
-            //{
-            //    var symbol = LivingDocDataUtilitiesGenerator.GetStatusSymbol(status);
-            //    listOfLines.Add($"<span class='{symbol} color-{status} status-symbol'></span>");
-            //}
-            //else
-            {
-                var symbol = step.IsPassed() ? "&check;" : "&cross;";
-                listOfLines.Add($"<span class='step-symbol color-{status}'>{symbol}</span>");
-            }
-
+            var symbol = step.IsPassed() ? "&check;" : "&cross;";
+            listOfLines.Add($"<span class='step-symbol color-{status}'>{symbol}</span>");
             listOfLines.Add($"<span class='step-keyword'>{step.Keyword}</span>");
             listOfLines.Add($"<span class='step-name'>{step.Name}</span>");
 
@@ -453,7 +444,7 @@ namespace Expressium.LivingDoc.Generators
             if (!string.IsNullOrWhiteSpace(exceptionStackTrace))
             {
                 listOfLines.Add("<!-- Data Step Message -->");
-                listOfLines.Add("<li class='stacktraces' style='display : none;'>");
+                listOfLines.Add("<li class='stacktraces' style='display: none'>");
                 listOfLines.Add($"<div class='message-box'>");
                 listOfLines.Add($"<div class='message-{step.GetStatus().ToLower()}'>");
                 listOfLines.Add($"<span class='message-header'>Stacktrace</span><br>");
@@ -526,7 +517,7 @@ namespace Expressium.LivingDoc.Generators
             if (example.Attachments.Count > 0)
             {
                 listOfLines.Add("<!-- Data Scenario Attachments -->");
-                listOfLines.Add($"<div class='attachments' style='display: none;'>");
+                listOfLines.Add($"<div class='attachments' style='display: none'>");
                 listOfLines.Add($"<span class='attachments-keyword'>Attachments</span>");
                 listOfLines.Add("<ul class='attachments-files'>");
 
@@ -553,7 +544,7 @@ namespace Expressium.LivingDoc.Generators
             if (example.History.Count > 0)
             {
                 listOfLines.Add("<!-- Data Scenario History -->");
-                listOfLines.Add($"<div class='history' style='display: none;'>");
+                listOfLines.Add($"<div class='history' style='display: none'>");
                 listOfLines.Add($"<span class='history-keyword'>History</span>");
                 listOfLines.Add("<ul class='history-files'>");
 

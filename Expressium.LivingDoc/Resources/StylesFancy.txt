@@ -1,9 +1,9 @@
-﻿<style>
+﻿		<style>
     :root {
         
         /* Bootstrap Grayscale */
-        --bs-gray-010: #fefefe;
-        --bs-gray-050: #fafbfc;
+        --bs-gray-010: #fdfdfe;
+        --bs-gray-050: #fdfdfe;
         --bs-gray-100: #f8f9fa;
         --bs-gray-150: #eceff2;
         --bs-gray-200: #e9ecef;
@@ -28,7 +28,7 @@
         /* Navigation */
         --color-text-navigation: var(--bs-gray-900);
         --color-bg-navigation: var(--bs-gray-100);
-        --color-bg-navigation-indicator: var(--bs-gray-500);
+        --color-bg-navigation-indicator: #355B6A;
 
         /* Splitter */
         --color-border-splitter: var(--bs-gray-200);
@@ -48,7 +48,7 @@
         /* Groups */
         --color-bg-group: var(--bs-gray-010);
         --color-bg-group-filter: var(--bs-gray-010);
-        --color-border-group: var(--bs-gray-200);
+        --color-border-group: var(--bs-gray-300);
 
         /* Texts */
         --color-text-body: var(--bs-gray-900);
@@ -113,13 +113,12 @@
     /* Body */
     body {
         display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
         grid-template-areas:
-            "header"
-            "navigation"
-            "main"
-            "footer";
+            "header header"
+            "navigation main"
+            "footer footer";
     }
 
     /* Header */
@@ -143,34 +142,30 @@
     /* Navigation */
     nav {
         grid-area: navigation;
-        padding: 0.50em 1.00em;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25em;
+        padding: 1.00em;
+        overflow: auto;
         background-color: var(--color-bg-navigation);
-        border-bottom: 1px solid var(--color-border-splitter);
+        border-right: 1px solid var(--color-border-splitter);
     }
 
     nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.625em;
+        padding: 0.50em 0.75em;
+        border-radius: 0.375em;
         color: var(--color-text-navigation);
-        position: relative;
-        padding-left: 0.0625em;
-        padding-right: 0.0625em;
-        margin-right: 0.75em;
         font-size: 1.0625em;
         text-decoration: none; /* remove default underline */
     }
 
     nav a.active {
         font-weight: 600;
-        font-size: 1.125em;
-    }
-
-    nav a.active::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -0.60em; /* adjust spacing under text */
-        width: 100%;
-        height: 2px;  /* thickness of line */
-        background-color: var(--color-bg-navigation-indicator);
+        background-color: var(--color-bg-header);
+        box-shadow: inset 3px 0 var(--color-bg-navigation-indicator); /* indicator bar on the left */
     }
 
     /* Splitter View */
@@ -184,7 +179,7 @@
     }
 
     #splitter {
-        flex: 0 0 2px;
+        flex: 0 0 3px;
         background: var(--color-border-splitter);
         cursor: col-resize;
     }
@@ -213,7 +208,6 @@
     #splitter-left,
     #splitter-right {
         background-color: var(--color-bg-footer) !important;
-        padding: 0.750em !important;
     }
 
     #document-view {
@@ -438,7 +432,7 @@
     .chart-outline {
         width: fit-content;
         margin: auto;
-        padding: 1.5em 2.0em;
+        padding: 1.25em 2.0em;
         background-color: var(--color-bg-group);
         border-radius: 1.00em;
         border: 1px solid var(--color-border-group);
@@ -450,7 +444,7 @@
         background-color: var(--color-bg-group);
         border-radius: 1.00em;
         border: 1px solid var(--color-border-group);
-        margin-bottom: 0.625em;
+        margin-bottom: 0.75em;
     }
 
     .chart-status {
@@ -651,6 +645,16 @@
         border: 0 none;
         margin-top: 0.50em;
         margin-bottom: 0.50em;
+    }
+
+    .analytics-status-panel,
+    .analytics-health-panel {
+        width: fit-content;
+        margin: auto;
+    }
+
+    .scenario-panel {
+        width: fit-content;
     }
 
     .feature-tag,
@@ -887,12 +891,24 @@
         width: 100px;
     }
 
+    .analytics-duration {
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }
+
     .analytics-trends,
     .analytics-history,
     .properties-section {
         padding-left: 16px;
         padding-right: 16px;
         margin: auto;
+    }
+
+    .analytics-trends-bar {
+        height: 0.75em;
+        float: left;
     }
 
     .analytics-list,
@@ -925,6 +941,6 @@
         padding: 1.0em;
         border-radius: 1.0em;
         border: 1px solid var(--color-border-group);
-        background-color: var(--color-bg-group);
+        background-color: var(--bs-white);
     }
 </style>

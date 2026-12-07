@@ -101,7 +101,6 @@ namespace Expressium.LivingDoc.UnitTests.Generators
             Assert.That(listOfLines, Does.Contain("<!-- Left Splitter Section -->"));
             Assert.That(listOfLines, Does.Contain("<!-- Splitter Section -->"));
             Assert.That(listOfLines, Does.Contain("<!-- Right Splitter Section -->"));
-            Assert.That(listOfLines, Does.Contain("<!-- Content Splitter Script -->"));
             Assert.That(listOfLines, Does.Contain("<div id='splitter-left' class='bg-white p-3'>"));
             Assert.That(listOfLines, Does.Contain("<div id='splitter'></div>"));
             Assert.That(listOfLines, Does.Contain("<div id='splitter-right' class='bg-white p-3'>"));

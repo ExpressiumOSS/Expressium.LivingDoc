@@ -18,7 +18,7 @@ namespace Expressium.LivingDoc.UnitTests.Generators
 
         private static string[] GetBarStyles(System.Collections.Generic.List<string> listOfLines, string color)
         {
-            return listOfLines.Where(l => l.StartsWith($"<div class='bgcolor-{color}'")).ToArray();
+            return listOfLines.Where(l => l.StartsWith($"<div class='bgcolor-{color}")).ToArray();
         }
 
         [Test]
@@ -62,9 +62,9 @@ namespace Expressium.LivingDoc.UnitTests.Generators
             var passed = GetBarStyles(listOfLines, "passed");
             var failed = GetBarStyles(listOfLines, "failed");
 
-            Assert.That(passed[0], Does.Contain("title='4' style='width: 100%;"));
-            Assert.That(passed[1], Does.Contain("title='1' style='width: 25%;"));
-            Assert.That(failed[1], Does.Contain("title='1' style='width: 25%;"));
+            Assert.That(passed[0], Does.Contain("title='4' style='width: 100%'"));
+            Assert.That(passed[1], Does.Contain("title='1' style='width: 25%'"));
+            Assert.That(failed[1], Does.Contain("title='1' style='width: 25%'"));
         }
 
         [Test]
@@ -80,8 +80,8 @@ namespace Expressium.LivingDoc.UnitTests.Generators
             var passed = GetBarStyles(listOfLines, "passed");
             var failed = GetBarStyles(listOfLines, "failed");
 
-            Assert.That(passed[0], Does.Contain("width: 62%;"));
-            Assert.That(failed[0], Does.Contain("width: 38%;"));
+            Assert.That(passed[0], Does.Contain("style='width: 62%'"));
+            Assert.That(failed[0], Does.Contain("style='width: 38%'"));
         }
 
         [Test]
@@ -93,7 +93,7 @@ namespace Expressium.LivingDoc.UnitTests.Generators
 
             var listOfLines = new LivingDocDataAnalyticsGenerator(project).GenerateDataAnalyticsTrends("Scenarios");
 
-            Assert.That(GetBarStyles(listOfLines, "failed")[0], Does.Contain("title='1' style='width: 1%;"));
+            Assert.That(GetBarStyles(listOfLines, "failed")[0], Does.Contain("title='1' style='width: 1%'"));
         }
 
         [Test]

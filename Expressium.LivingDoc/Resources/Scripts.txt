@@ -705,3 +705,40 @@
             window.history.replaceState({}, document.title, window.location.pathname);
         }
     </script>
+    <script>
+        function initSplitter() {
+            const splitter = document.getElementById('splitter');
+            const splitterLeft = document.getElementById('splitter-left');
+            const splitterRight = document.getElementById('splitter-right');
+
+            if (!splitter || !splitterLeft || !splitterRight)
+                return;
+
+            let isDragging = false;
+
+            splitter.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                document.body.style.cursor = 'col-resize';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+
+                document.body.style.userSelect = 'none';
+
+                const totalWidth = splitterLeft.offsetWidth + splitterRight.offsetWidth + splitter.offsetWidth;
+                const leftWidth = e.clientX - splitterLeft.getBoundingClientRect().left;
+
+                if (leftWidth > 50 && leftWidth < totalWidth - 50) {
+                    splitterLeft.style.flex = `0 0 ${leftWidth}px`;
+                    splitterRight.style.flex = `1 1 auto`;
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                document.body.style.cursor = 'default';
+                document.body.style.userSelect = '';
+            });
+        }
+    </script>

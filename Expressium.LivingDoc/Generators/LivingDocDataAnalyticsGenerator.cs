@@ -139,7 +139,7 @@ namespace Expressium.LivingDoc.Generators
 
             var listOfLines = new List<string>();
 
-            listOfLines.Add("<div class='section' style='width: fit-content; margin: auto;'>");
+            listOfLines.Add("<div class='section analytics-status-panel'>");
             listOfLines.Add($"<span class='chart-name' data-testid='{title.ToLower()}-chart-title'>{title}</span>");
             listOfLines.Add("<div class='section chart-outline'>");
 
@@ -232,7 +232,7 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.Add("<hr>");
 
             listOfLines.Add("<!-- Data Analytics Duration -->");
-            listOfLines.Add("<div style='padding-top: 6px; text-align: center; justify-content: center; align-items: center; display: flex;'>");
+            listOfLines.Add("<div class='analytics-duration'>");
             listOfLines.Add("<span class='bi bi-stopwatch duration-symbol'></span>");
             listOfLines.Add("<span class='duration-text'>");
             listOfLines.Add("<span class='duration-keyword'>Duration: </span>");
@@ -277,7 +277,7 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.Add("<thead>");
             listOfLines.Add("<tr>");
             listOfLines.Add("<th width='50%'>Date</th>");
-            listOfLines.Add("<th style='min-width: 300px;'>Status</th>");
+            listOfLines.Add("<th width='50%'>Status</th>");
 
             listOfLines.Add("</tr>");
             listOfLines.Add("</thead>");
@@ -335,10 +335,10 @@ namespace Expressium.LivingDoc.Generators
 
                 listOfLines.Add("<td>");
                 listOfLines.Add("<div style='width: 100%;'>");
-                listOfLines.Add($"<div class='bgcolor-passed' title='{history.Passed}' style='width: {percentageOfPassed}%; height: 0.75em; float: left'></div>");
-                listOfLines.Add($"<div class='bgcolor-incomplete' title='{history.Incomplete}' style='width: {percentageOfIncomplete}%; height: 0.75em; float: left'></div>");
-                listOfLines.Add($"<div class='bgcolor-failed' title='{history.Failed}' style='width: {percentageOfFailed}%; height: 0.75em; float: left'></div>");
-                listOfLines.Add($"<div class='bgcolor-skipped' title='{history.Skipped}' style='width: {percentageOfSkipped}%; height: 0.75em; float: left'></div>");
+                listOfLines.Add($"<div class='bgcolor-passed analytics-trends-bar' title='{history.Passed}' style='width: {percentageOfPassed}%'></div>");
+                listOfLines.Add($"<div class='bgcolor-incomplete analytics-trends-bar' title='{history.Incomplete}' style='width: {percentageOfIncomplete}%'></div>");
+                listOfLines.Add($"<div class='bgcolor-failed analytics-trends-bar' title='{history.Failed}' style='width: {percentageOfFailed}%'></div>");
+                listOfLines.Add($"<div class='bgcolor-skipped analytics-trends-bar' title='{history.Skipped}' style='width: {percentageOfSkipped}%'></div>");
                 listOfLines.Add("</div>");
                 listOfLines.Add("</td>");
                 listOfLines.Add("</tr>");
@@ -364,34 +364,30 @@ namespace Expressium.LivingDoc.Generators
 
             listOfLines.Add("<hr>");
 
-            listOfLines.Add("<div class='section' style='width: fit-content; margin: auto;'>");
+            listOfLines.Add("<div class='section analytics-health-panel'>");
             listOfLines.Add($"<span class='chart-name' data-testid='{title.ToLower()}-chart-title'>{title}</span>");
             listOfLines.Add("<div class='section chart-outline'>");
 
+            listOfLines.Add("<table class='align-center'>");
+            listOfLines.Add("<tr>");
+
+            foreach (var health in Enum.GetValues(typeof(LivingDocHealths)))
             {
-                listOfLines.Add("<div class='section' style='text-align: center; margin: auto;'>");
-                listOfLines.Add("<table class='align-center'>");
-                listOfLines.Add("<tr>");
+                var status = health.ToString();
 
-                foreach (var health in Enum.GetValues(typeof(LivingDocHealths)))
-                {
-                    var status = health.ToString();
+                var count = project.Features.SelectMany(feature => feature.Scenarios).Count(scenario => scenario.Health == status);
+                var symbol = LivingDocDataUtilitiesGenerator.GetHealtSymbol(status);
 
-                    var count = project.Features.SelectMany(feature => feature.Scenarios).Count(scenario => scenario.Health == status);
-                    var symbol = LivingDocDataUtilitiesGenerator.GetHealtSymbol(status);
-
-                    listOfLines.Add("<td class='color-health chart-health'>");
-                    listOfLines.Add($"<span class='chart-health-number'>{count}</span><br />");
-                    listOfLines.Add($"<span class='chart-health-percentage {symbol}'></span><br />");
-                    listOfLines.Add($"<span class='chart-health-status'>{status}</span><br />");
-                    listOfLines.Add("<div class='chart-health-bar bgcolor-health'></div>");
-                    listOfLines.Add("</td>");
-                }
-
-                listOfLines.Add("</tr>");
-                listOfLines.Add("</table>");
-                listOfLines.Add("</div>");
+                listOfLines.Add("<td class='color-health chart-health'>");
+                listOfLines.Add($"<span class='chart-health-number'>{count}</span><br />");
+                listOfLines.Add($"<span class='chart-health-percentage {symbol}'></span><br />");
+                listOfLines.Add($"<span class='chart-health-status'>{status}</span><br />");
+                listOfLines.Add("<div class='chart-health-bar bgcolor-health'></div>");
+                listOfLines.Add("</td>");
             }
+
+            listOfLines.Add("</tr>");
+            listOfLines.Add("</table>");
 
             listOfLines.Add("</div>");
             listOfLines.Add("</div>");

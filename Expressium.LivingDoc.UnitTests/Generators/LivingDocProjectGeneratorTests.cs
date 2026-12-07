@@ -121,6 +121,76 @@ namespace Expressium.LivingDoc.UnitTests.Generators
         }
 
         [Test]
+        public void LivingDocProjectGenerator_GenerateScripts_Contains_Splitter()
+        {
+            var project = new LivingDocProject();
+
+            var generator = new LivingDocProjectGenerator(project);
+            var listOfLines = generator.GenerateScripts();
+
+            Assert.That(listOfLines, Has.Some.Contain("function initSplitter()"));
+        }
+
+        [Test]
+        public void LivingDocProjectGenerator_SplitResourceLines_Windows_Line_Endings()
+        {
+            var listOfLines = LivingDocProjectGenerator.SplitResourceLines("Line 1\r\nLine 2\r\nLine 3");
+
+            Assert.That(listOfLines.Count, Is.EqualTo(3));
+            Assert.That(listOfLines[0], Is.EqualTo("Line 1"));
+            Assert.That(listOfLines[1], Is.EqualTo("Line 2"));
+            Assert.That(listOfLines[2], Is.EqualTo("Line 3"));
+        }
+
+        [Test]
+        public void LivingDocProjectGenerator_SplitResourceLines_Unix_Line_Endings()
+        {
+            var listOfLines = LivingDocProjectGenerator.SplitResourceLines("Line 1\nLine 2\nLine 3");
+
+            Assert.That(listOfLines.Count, Is.EqualTo(3));
+            Assert.That(listOfLines[0], Is.EqualTo("Line 1"));
+            Assert.That(listOfLines[1], Is.EqualTo("Line 2"));
+            Assert.That(listOfLines[2], Is.EqualTo("Line 3"));
+        }
+
+        [Test]
+        public void LivingDocProjectGenerator_SplitResourceLines_Mixed_Line_Endings()
+        {
+            var listOfLines = LivingDocProjectGenerator.SplitResourceLines("Line 1\r\nLine 2\nLine 3");
+
+            Assert.That(listOfLines.Count, Is.EqualTo(3));
+            Assert.That(listOfLines, Has.None.Contain("\r"));
+        }
+
+        [Test]
+        public void LivingDocProjectGenerator_SplitResourceLines_Keeps_Empty_Lines()
+        {
+            var listOfLines = LivingDocProjectGenerator.SplitResourceLines("Line 1\n\nLine 3");
+
+            Assert.That(listOfLines.Count, Is.EqualTo(3));
+            Assert.That(listOfLines[1], Is.EqualTo(string.Empty));
+        }
+
+        [Test]
+        public void LivingDocProjectGenerator_SplitResourceLines_Single_Line()
+        {
+            var listOfLines = LivingDocProjectGenerator.SplitResourceLines("Line 1");
+
+            Assert.That(listOfLines.Count, Is.EqualTo(1));
+            Assert.That(listOfLines[0], Is.EqualTo("Line 1"));
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void LivingDocProjectGenerator_SplitResourceLines_Null_Or_Empty(string text)
+        {
+            var listOfLines = LivingDocProjectGenerator.SplitResourceLines(text);
+
+            Assert.That(listOfLines, Is.Not.Null);
+            Assert.That(listOfLines, Is.Empty);
+        }
+
+        [Test]
         public void LivingDocProjectGenerator_GenerateHead()
         {
             var project = new LivingDocProject();
@@ -156,7 +226,7 @@ namespace Expressium.LivingDoc.UnitTests.Generators
             var generator = new LivingDocProjectGenerator(project);
             var listOfLines = generator.GenerateContent();
 
-            Assert.That(listOfLines.Count, Is.GreaterThanOrEqualTo(80));
+            Assert.That(listOfLines.Count, Is.GreaterThanOrEqualTo(50));
             Assert.That(listOfLines, Does.Contain("<!-- Header Section -->"));
             Assert.That(listOfLines, Does.Contain("<!-- Project Navigation Section -->"));
             Assert.That(listOfLines, Does.Contain("<!-- Footer Section -->"));

@@ -1,8 +1,6 @@
 ﻿using Expressium.LivingDoc.Models;
-using Expressium.LivingDoc.Properties;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Expressium.LivingDoc.Generators
 {
@@ -80,9 +78,6 @@ namespace Expressium.LivingDoc.Generators
 
             listOfLines.Add("</main>");
 
-            listOfLines.Add("<!-- Content Splitter Script -->");
-            listOfLines.AddRange(Resources.Splitter.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None).ToList());
-
             return listOfLines;
         }
 
@@ -111,7 +106,7 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.Add("<span class='bi bi-search'></span>");
             listOfLines.Add("</div>");
 
-            listOfLines.Add("<div style='width: 100%'>");
+            listOfLines.Add("<div class='filter-text'>");
             listOfLines.Add("<input onkeyup='filterView()' class='filter-keywords' id='filter-by-keywords' type='text' placeholder='Filter by Keywords'>");
             listOfLines.Add("</div>");
 
@@ -220,7 +215,7 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.Add("<span class='bi bi-search'></span>");
             listOfLines.Add("</div>");
 
-            listOfLines.Add("<div style='width: 100%'>");
+            listOfLines.Add("<div class='filter-text' style='width: 100%'>");
             listOfLines.Add("<input onkeyup='filterView()' class='filter-keywords' id='filter-by-keywords' type='text' placeholder='Filter by Keywords'>");
             listOfLines.Add("</div>");
 

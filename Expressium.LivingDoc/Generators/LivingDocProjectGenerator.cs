@@ -61,7 +61,7 @@ namespace Expressium.LivingDoc.Generators
 
         internal List<string> GenerateHeads()
         {
-            return Resources.Heads.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None).ToList();
+            return SplitResourceLines(Resources.Heads);
         }
 
         internal List<string> GenerateProperties()
@@ -78,21 +78,26 @@ namespace Expressium.LivingDoc.Generators
         internal List<string> GenerateStyles()
         {
             if (project.ExperimentStylesFlag)
-                return Resources.StylesModern.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None).ToList();
+            {
+                if (project.ExperimentFilterFlag)
+                    return SplitResourceLines(Resources.StylesFancy);
 
-            return Resources.Styles.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None).ToList();
+                return SplitResourceLines(Resources.StylesModern);
+            }
+
+            return SplitResourceLines(Resources.Styles);
         }
 
         internal List<string> GenerateScripts()
         {
-            return Resources.Scripts.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None).ToList();
+            return SplitResourceLines(Resources.Scripts);
         }
 
         internal List<string> GenerateBodyHeader()
         {
             var listOfLines = new List<string>();
 
-            listOfLines.Add("<body onload=\"loadViewMode('project-view','Overview'); loadAnalytics(); onloadFilter()\">");
+            listOfLines.Add("<body onload=\"initSplitter(); loadViewMode('project-view','Overview'); loadAnalytics(); onloadFilter()\">");
 
             return listOfLines;
         }
@@ -114,7 +119,7 @@ namespace Expressium.LivingDoc.Generators
         {
             var listOfLines = new List<string>();
 
-            listOfLines.Add("<data style='display: none;'>");
+            listOfLines.Add("<data hidden>");
 
             var generator = new LivingDocDataGenerator(project);
             listOfLines.AddRange(generator.GenerateDataOverview());
@@ -144,6 +149,14 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.Add("</html>");
 
             return listOfLines;
+        }
+
+        internal static List<string> SplitResourceLines(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return new List<string>();
+
+            return text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None).ToList();
         }
 
         internal static void SaveHtmlFile(string filePath, List<string> listOfLines)
