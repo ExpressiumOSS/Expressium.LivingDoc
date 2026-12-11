@@ -2,17 +2,16 @@
     :root {
         
         /* Bootstrap Grayscale */
-        --bs-gray-010: #fefefe;
-        --bs-gray-050: #fafbfc;
+        --bs-gray-010: #fefdfd;
+        --bs-gray-050: #fcfbfa;
         --bs-gray-100: #f8f9fa;
         --bs-gray-150: #eceff2;
         --bs-gray-200: #e9ecef;
         --bs-gray-300: #dee2e6;
         --bs-gray-400: #ced4da;
         --bs-gray-500: #adb5bd;
-        --bs-gray-550: #969696;
+        --bs-gray-550: #9aa0a6;
         --bs-gray-600: #6c757d; 
-        --bs-gray-650: #5b626a;
         --bs-gray-700: #495057;
         --bs-gray-800: #343a40;
         --bs-gray-900: #212529;
@@ -57,8 +56,7 @@
 
         /* Special Texts */
         --color-text-keyword: #25576b;
-        --color-text-link: #295f75;
-        --color-text-link: #355B6A; /* Darker keyword color for links */    
+        --color-text-link: #355B6A;
 
         /* Tags */
         --color-text-tag: #338689;
@@ -84,7 +82,7 @@
         --color-passed: #33a351;
         --color-incomplete: #FBBC05;
         --color-failed: #EA4335;
-        --color-skipped: #9AA0A6;
+        --color-skipped: var(--bs-gray-550);
         --color-total: var(--bs-gray-800);
 
         /* Status backgrounds */
@@ -181,6 +179,10 @@
         flex: 0 0 2px;
         background: var(--color-border-splitter);
         cursor: col-resize;
+    }
+
+    #splitter:hover {
+        background: var(--bs-gray-300);
     }
 
     #splitter-left {
@@ -334,7 +336,7 @@
         border: 1px solid var(--color-border-button);
         background-color: var(--color-bg-button);
         border-radius: 0.5em;
-        padding: 2px 6px;
+        padding: 0.125em 0.375em;
     }
 
     button.filter-option {
@@ -583,12 +585,7 @@
     }
 
     .health-symbol {
-        color: var(--color-text-gray);
-    }
-
-    .clear-symbol {
-        color: var(--color-text-gray);
-        font-weight: 600;
+        color: var(--color-bg-badge);
     }
 
     .sort-column {
