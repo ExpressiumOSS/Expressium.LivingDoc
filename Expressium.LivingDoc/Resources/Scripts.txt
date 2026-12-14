@@ -101,6 +101,19 @@
         }
     </script>
     <script>
+        function loadHealth() {
+            var health = document.getElementById("health");
+            if (!health)
+                return;
+
+            document.getElementById('document-view').innerHTML = health.innerHTML;
+
+            clearActiveListItems();
+
+            document.getElementById("document-view").scrollTop = 0;
+        }
+    </script>
+    <script>
         function loadProperties() {
             var properties = document.getElementById("properties").innerHTML;
             document.getElementById('document-view').innerHTML = properties;

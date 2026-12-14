@@ -38,6 +38,9 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.Add("<a title='Steps List View' href='#' onclick=\"loadViewMode('steps-view','Steps');\">Steps</a>");
             listOfLines.Add("<a title='Analytics' href='#' onclick=\"loadAnalytics()\">Analytics</a>");
 
+            if (project.ExperimentHistoryFlag && project.HasHealth())
+                listOfLines.Add("<a title='Health' href='#' onclick=\"loadHealth()\">Health</a>");
+
             if (project.HasProperties())
                 listOfLines.Add("<a title='Properties' href='#' onclick=\"loadProperties()\">Properties</a>");
 

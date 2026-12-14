@@ -132,6 +132,17 @@ namespace Expressium.LivingDoc.UnitTests.Generators
         }
 
         [Test]
+        public void LivingDocProjectGenerator_GenerateScripts_Contains_LoadHealth()
+        {
+            var project = new LivingDocProject();
+
+            var generator = new LivingDocProjectGenerator(project);
+            var listOfLines = generator.GenerateScripts();
+
+            Assert.That(listOfLines, Has.Some.Contain("function loadHealth()"));
+        }
+
+        [Test]
         public void LivingDocProjectGenerator_SplitResourceLines_Windows_Line_Endings()
         {
             var listOfLines = LivingDocProjectGenerator.SplitResourceLines("Line 1\r\nLine 2\r\nLine 3");
@@ -256,6 +267,7 @@ namespace Expressium.LivingDoc.UnitTests.Generators
             Assert.That(listOfLines, Does.Contain("<!-- Data Overview -->"));
             Assert.That(listOfLines, Does.Contain("<!-- Data Features View -->"));
             Assert.That(listOfLines, Does.Contain("<!-- Data Analytics -->"));
+            Assert.That(listOfLines, Does.Contain("<!-- Data Health -->"));
             Assert.That(listOfLines, Does.Contain("<!-- Data Properties -->"));
         }
 

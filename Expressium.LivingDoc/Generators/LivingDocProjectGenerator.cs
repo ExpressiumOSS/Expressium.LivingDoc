@@ -118,6 +118,10 @@ namespace Expressium.LivingDoc.Generators
             listOfLines.AddRange(generator.GenerateDataListViews());
             listOfLines.AddRange(generator.GenerateDataObjects());
             listOfLines.AddRange(generator.GenerateDataAnalytics());
+
+            if (project.ExperimentHistoryFlag)
+                listOfLines.AddRange(generator.GenerateDataHealth());
+
             listOfLines.AddRange(generator.GenerateDataProperties());
 
             listOfLines.Add("</data>");

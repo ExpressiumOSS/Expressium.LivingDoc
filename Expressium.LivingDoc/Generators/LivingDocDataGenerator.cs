@@ -57,6 +57,16 @@ namespace Expressium.LivingDoc.Generators
             return listOfLines;
         }
 
+        internal List<string> GenerateDataHealth()
+        {
+            var listOfLines = new List<string>();
+
+            var generator = new LivingDocDataHealthGenerator(project);
+            listOfLines.AddRange(generator.GenerateDataHealthView());
+
+            return listOfLines;
+        }
+
         internal List<string> GenerateDataProperties()
         {
             var listOfLines = new List<string>();

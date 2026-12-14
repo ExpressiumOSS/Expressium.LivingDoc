@@ -29,15 +29,6 @@ namespace Expressium.LivingDoc.UnitTests.Generators
             return project;
         }
 
-        private LivingDocScenario CreateScenarioWithHealth(string name, string health)
-        {
-            var scenario = new LivingDocScenario { Name = name, Health = health };
-            var example = new LivingDocExample();
-            example.Steps.Add(new LivingDocStep { Status = LivingDocStatuses.Passed.ToString() });
-            scenario.Examples.Add(example);
-            return scenario;
-        }
-
         [Test]
         public void LivingDocDataAnalyticsGenerator_GenerateDataAnalyticsTitle()
         {
@@ -250,41 +241,6 @@ namespace Expressium.LivingDoc.UnitTests.Generators
 
             Assert.That(listOfLines, Does.Contain("<!-- Data Analytics Trend Chart -->"));
             Assert.That(listOfLines.Any(l => l.Contains("bgcolor-passed")), Is.True);
-        }
-
-        [Test]
-        public void LivingDocDataAnalyticsGenerator_GenerateDataAnalyticsFailures_With_Health_And_History()
-        {
-            var project = new LivingDocProject();
-
-            project.History.Scenarios.Add(new LivingDocProjectHistoryResults { Date = DateTime.UtcNow.AddDays(-1), Failed = 1 });
-            project.History.Scenarios.Add(new LivingDocProjectHistoryResults { Date = DateTime.UtcNow, Passed = 1 });
-
-            var feature = new LivingDocFeature { Name = "Login" };
-            var scenario = CreateScenarioWithHealth("Login Scenario", LivingDocHealths.Broken.ToString());
-
-            scenario.Examples[0].History.Add(new LivingDocExampleHistoryResults
-            {
-                Date = DateTime.UtcNow.AddDays(-1),
-                Status = LivingDocStatuses.Failed.ToString()
-            });
-            scenario.Examples[0].History.Add(new LivingDocExampleHistoryResults
-            {
-                Date = DateTime.UtcNow,
-                Status = LivingDocStatuses.Passed.ToString()
-            });
-
-            feature.Scenarios.Add(scenario);
-            project.Features.Add(feature);
-
-            var generator = new LivingDocDataAnalyticsGenerator(project);
-            var listOfLines = generator.GenerateDataAnalyticsHistory();
-
-            Assert.That(listOfLines, Does.Contain("<!-- Data Analytics History Chart -->"));
-            Assert.That(listOfLines.Any(l => l.Contains("Login Scenario")), Is.True);
-            Assert.That(listOfLines.Any(l => l.Contains("history-failed")), Is.True);
-            Assert.That(listOfLines.Any(l => l.Contains("history-passed")), Is.True);
-            Assert.That(listOfLines.Any(l => l.Contains("history-skipped") && l.Contains("Broken")), Is.True);
         }
     }
 }
