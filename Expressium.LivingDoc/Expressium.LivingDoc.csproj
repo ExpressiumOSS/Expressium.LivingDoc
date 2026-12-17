@@ -36,8 +36,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AngleSharp" Version="1.9.1" />
-		<PackageReference Include="Cucumber.Messages" Version="34.2.1" />
+		<PackageReference Include="AngleSharp" Version="1.11.1" />
+		<PackageReference Include="Cucumber.Messages" Version="35.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>

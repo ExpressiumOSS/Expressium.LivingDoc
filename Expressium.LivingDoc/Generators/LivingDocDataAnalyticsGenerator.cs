@@ -237,6 +237,46 @@ namespace Expressium.LivingDoc.Generators
             return listOfLines;
         }
 
+        internal List<string> GenerateDataAnalyticsHealth()
+        {
+            var listOfLines = new List<string>();
+
+            if (!project.HasHealth())
+                return listOfLines;
+
+            listOfLines.Add("<hr>");
+            listOfLines.Add("<!-- Data Health Overview -->");
+            listOfLines.Add("<div class='section analytics-health-panel'>");
+            listOfLines.Add($"<span class='chart-name' data-testid='health-chart-title'>Health</span>");
+            listOfLines.Add("<div class='section chart-outline'>");
+
+            listOfLines.Add("<table class='align-center'>");
+            listOfLines.Add("<tr>");
+
+            foreach (var health in Enum.GetValues(typeof(LivingDocHealths)))
+            {
+                var status = health.ToString();
+
+                var count = project.Features.SelectMany(feature => feature.Scenarios).Count(scenario => scenario.Health == status);
+                var symbol = LivingDocDataUtilitiesGenerator.GetHealtSymbol(status);
+
+                listOfLines.Add("<td class='color-health chart-health'>");
+                listOfLines.Add($"<span class='chart-health-number'>{count}</span><br />");
+                listOfLines.Add($"<span class='chart-health-percentage {symbol}'></span><br />");
+                listOfLines.Add($"<span class='chart-health-status'>{status}</span><br />");
+                listOfLines.Add("<div class='chart-health-bar bgcolor-health'></div>");
+                listOfLines.Add("</td>");
+            }
+
+            listOfLines.Add("</tr>");
+            listOfLines.Add("</table>");
+
+            listOfLines.Add("</div>");
+            listOfLines.Add("</div>");
+
+            return listOfLines;
+        }
+
         internal List<string> GenerateDataAnalyticsTrends(string type)
         {
             var listOfLines = new List<string>();

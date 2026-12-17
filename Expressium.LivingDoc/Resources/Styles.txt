@@ -435,7 +435,7 @@
 
     .chart-status {
       width: 160px;
-      height: 164px;
+      height: 160px;
     }
 
     .chart-number {
